@@ -33,7 +33,7 @@ annotations:
       url: https://github.com/devops-ia/helm-opencti/issues
 dependencies:
   - name: eck-stack
-    version: 0.20.0
+    version: 0.21.0
     repository: https://helm.elastic.co
     condition: eck-stack.enabled
   - name: rustfs
@@ -52,4 +52,4 @@ dependencies:
     alias: redis
     condition: redis.enabled
     repository: oci://ghcr.io/dragonflydb/dragonfly/helm
-    version: v2.1.0
+    version: v2.2.0
