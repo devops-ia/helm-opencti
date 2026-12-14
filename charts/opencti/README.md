@@ -25,9 +25,9 @@ Kubernetes: `>=1.23.0-0`
 | Repository | Name | Version |
 |------------|------|---------|
 | https://charts.rustfs.com | rustfs | 1.0.7 |
-| https://helm.elastic.co | eck-stack | 0.20.0 |
+| https://helm.elastic.co | eck-stack | 0.21.0 |
 | https://opensearch-project.github.io/helm-charts/ | opensearch | 3.11.0 |
-| oci://ghcr.io/dragonflydb/dragonfly/helm | redis(dragonfly) | v2.1.0 |
+| oci://ghcr.io/dragonflydb/dragonfly/helm | redis(dragonfly) | v2.2.0 |
 | oci://registry-1.docker.io/bitnamicharts | rabbitmq | 16.0.13 |
 
 ## Add repository
