@@ -48,8 +48,10 @@ spec:
       serviceAccountName: {{ include "opencti.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.worker.podSecurityContext | nindent 8 }}
-      {{- if .Values.worker.readyChecker.enabled }}
+      {{- if or .Values.worker.readyChecker.enabled .Values.worker.initContainers }}
       initContainers:
+      {{- end }}
+      {{- if .Values.worker.readyChecker.enabled }}
         - name: ready-checker-server
           securityContext:
             {{- toYaml .Values.worker.securityContext | nindent 12 }}
