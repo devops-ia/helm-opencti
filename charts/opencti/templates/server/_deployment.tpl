@@ -36,11 +36,17 @@ metadata:
     {{- end }}
 spec:
   {{- if not .Values.clustering.enabled }}
+  {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}
+  {{- end }}
   {{- else if eq $serverType "frontend" }}
+  {{- if not .Values.clustering.frontend.autoscaling.enabled }}
   replicas: {{ .Values.clustering.frontend.replicaCount | default 1 }}
+  {{- end }}
   {{- else if eq $serverType "ingestion" }}
+  {{- if not .Values.clustering.ingestion.autoscaling.enabled }}
   replicas: {{ .Values.clustering.ingestion.replicaCount | default 1 }}
+  {{- end }}
   {{- end }}
   {{- with .Values.strategy }}
   strategy:
