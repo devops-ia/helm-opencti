@@ -69,11 +69,11 @@ spec:
           securityContext:
             {{- toYaml .securityContext | nindent 12 }}
           {{- if $.Values.global.imageRegistry }}
-          image: "{{ $.Values.global.imageRegistry }}/{{ .readyChecker.image | default "busybox" }}:{{ .readyChecker.tag | default "latest" }}"
+          image: "{{ $.Values.global.imageRegistry }}/{{ .readyChecker.repository | default "busybox" }}:{{ .readyChecker.tag | default "latest" }}"
           {{- else }}
           image: {{ .readyChecker.repository | default "busybox" }}:{{ .readyChecker.tag | default "latest" }}
-          imagePullPolicy: {{ .readyChecker.pullPolicy | default "IfNotPresent" }}
           {{- end }}
+          imagePullPolicy: {{ .readyChecker.pullPolicy | default "IfNotPresent" }}
           command:
             - 'sh'
             - '-c'
