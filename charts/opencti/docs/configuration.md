@@ -844,6 +844,32 @@ redis:
 
 More info. [chart values](https://github.com/dragonflydb/dragonfly/blob/main/contrib/charts/dragonfly/values.yaml)
 
+#### Use your own Redis compatible server
+
+To use a server you already run, disable the bundled Dragonfly, point OpenCTI to
+your server and set the same address in the ready checker. The server needs Lua
+scripts, so for example with [KiviDB](https://github.com/kividbio/kividb) use the
+`-full` image:
+
+```yaml
+redis:
+  enabled: false
+
+env:
+...
+  REDIS__HOSTNAME: kividb.databases.svc
+  REDIS__PORT: 6380
+  REDIS__MODE: single
+
+readyChecker:
+  enabled: true
+  services:
+  ...
+  - name: redis
+    address: kividb.databases.svc
+    port: 6380
+```
+
 ## Health checks
 
 ### Ready checker
