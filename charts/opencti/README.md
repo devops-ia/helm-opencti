@@ -9,7 +9,7 @@ A Helm chart to deploy Open Cyber Threat Intelligence platform
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | ialejandro | <hello@ialejandro.rocks> | <https://ialejandro.rocks> |
 
@@ -27,7 +27,7 @@ Kubernetes: `>=1.23.0-0`
 | https://charts.rustfs.com | rustfs | 1.1.0 |
 | https://helm.elastic.co | eck-stack | 0.21.0 |
 | https://opensearch-project.github.io/helm-charts/ | opensearch | 3.11.0 |
-| oci://ghcr.io/dragonflydb/dragonfly/helm | redis(dragonfly) | v2.2.1 |
+| oci://ghcr.io/dragonflydb/dragonfly/helm | redis(dragonfly) | v2.2.3 |
 | oci://registry-1.docker.io/bitnamicharts | rabbitmq | 16.0.13 |
 
 ## Add repository
